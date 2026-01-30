@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Vendue - Venta de Autos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="contact-info">
+                        <a href="tel:(865)947-3077">📞 (865) 947-3077</a>
+                        <a href="mailto:jedsauto2011@gmail.com">📧 jedsauto2011@gmail.com</a>
+                        <a href="#">📍 7151 Clinton Hwy, Powell, TN 37849</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <div class="logo-circle">AV</div>
+                        <div class="logo-text">
+                            <h1>Auto Vendue</h1>
+                            <p>VENTA DE AUTOS</p>
+                        </div>
+                    </div>
+
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#inventory">Inventario</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+
+                    <a href="#apply" class="btn btn-primary">Aplicar Ahora</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="hero-background" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3effff991c?w=1200&h=600&fit=crop');">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-label animate-fade-in-up">Bienvenido a Auto Vendue</p>
+                    <h1 class="hero-title animate-fade-in-up" style="animation-delay: 0.1s;">Encuentra tu Auto Perfecto</h1>
+                    <p class="hero-description animate-fade-in-up" style="animation-delay: 0.2s;">
+                        Tu fuente número uno para comprar vehículos usados de calidad. Ofrecemos una amplia gama de opciones de financiamiento para satisfacer tus necesidades.
+                    </p>
+                    <div class="hero-buttons animate-fade-in-up" style="animation-delay: 0.3s;">
+                        <button class="btn btn-primary" onclick="document.getElementById('inventory').scrollIntoView({behavior: 'smooth'})">
+                            Ver Inventario →
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                            Contáctanos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Search Section -->
+        <section class="quick-search">
+            <div class="container">
+                <div class="search-card">
+                    <h2>Búsqueda Rápida</h2>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label>MARCA</label>
+                            <select id="searchMake">
+                                <option value="">Seleccionar</option>
+                                <option value="ACURA">ACURA</option>
+                                <option value="FORD">FORD</option>
+                                <option value="GMC">GMC</option>
+                                <option value="HONDA">HONDA</option>
+                                <option value="INFINITI">INFINITI</option>
+                                <option value="JEEP">JEEP</option>
+                                <option value="TOYOTA">TOYOTA</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>MODELO</label>
+                            <select id="searchModel">
+                                <option value="">Seleccionar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>PRECIO MÍNIMO</label>
+                            <input type="number" id="minPrice" placeholder="$0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>PRECIO MÁXIMO</label>
+                            <input type="number" id="maxPrice" placeholder="$50,000" value="50000">
+                        </div>
+                        <button class="btn btn-primary" onclick="handleSearch()">Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Cards Section -->
+        <section class="cta-cards">
+            <div class="container">
+                <div class="cards-grid">
+                    <!-- Card 1 -->
+                    <div class="cta-card animate-fade-in-up">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3effff991c?w=400&h=300&fit=crop');"></div>
+                        <div class="card-content">
+                            <div class="card-icon">🚗</div>
+                            <h3>Vehículos Usados</h3>
+                            <p>Explora nuestro inventario completo de vehículos de calidad a precios competitivos.</p>
+                            <a href="#inventory" class="card-link">Ver Inventario →</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="cta-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop');"></div>
+                        <div class="card-content">
+                            <div class="card-icon">📋</div>
+                            <h3>Aplicar en Línea</h3>
+                            <p>Completa tu solicitud de financiamiento de manera rápida y segura desde casa.</p>
+                            <a href="#apply" class="card-link">Aplicar Ahora →</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="cta-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1552519507-da3effff991c?w=400&h=300&fit=crop');"></div>
+                        <div class="card-content">
+                            <div class="card-icon">🔍</div>
+                            <h3>Buscador de Autos</h3>
+                            <p>¿No encuentras lo que buscas? Déjanos ayudarte a encontrar tu auto ideal.</p>
+                            <a href="#contact" class="card-link">Contáctanos →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop By Category Section -->
+        <section id="inventory" class="shop-by">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Compra por Categoría</h2>
+                    <p>Encuentra el vehículo perfecto navegando por precio, tipo de carrocería o marca</p>
+                </div>
+
+                <div class="shop-grid">
+                    <!-- Price Section -->
+                    <div class="shop-column">
+                        <h3>💰 Por Precio</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn" onclick="filterByPrice(5000)">Menos de $5,000</button>
+                            <button class="filter-btn" onclick="filterByPrice(10000)">Menos de $10,000</button>
+                            <button class="filter-btn" onclick="filterByPrice(15000)">Menos de $15,000</button>
+                            <button class="filter-btn" onclick="filterByPrice(20000)">Menos de $20,000</button>
+                            <button class="filter-btn" onclick="filterByPrice(null)">Todos los Autos</button>
+                        </div>
+                    </div>
+
+                    <!-- Type Section -->
+                    <div class="shop-column">
+                        <h3>🚙 Por Tipo</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn" onclick="filterByType('COUPE')">COUPE</button>
+                            <button class="filter-btn" onclick="filterByType('PICKUP')">PICKUP</button>
+                            <button class="filter-btn" onclick="filterByType('SEDAN')">SEDAN</button>
+                            <button class="filter-btn" onclick="filterByType('SUV')">SUV</button>
+                        </div>
+                    </div>
+
+                    <!-- Make Section -->
+                    <div class="shop-column">
+                        <h3>🏷️ Por Marca</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn" onclick="filterByMake('ACURA')">ACURA</button>
+                            <button class="filter-btn" onclick="filterByMake('FORD')">FORD</button>
+                            <button class="filter-btn" onclick="filterByMake('GMC')">GMC</button>
+                            <button class="filter-btn" onclick="filterByMake('HONDA')">HONDA</button>
+                            <button class="filter-btn" onclick="filterByMake('INFINITI')">INFINITI</button>
+                            <button class="filter-btn" onclick="filterByMake('JEEP')">JEEP</button>
+                            <button class="filter-btn" onclick="filterByMake('TOYOTA')">TOYOTA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="results-section" style="display: none;">
+            <div class="container">
+                <h2>Resultados de Búsqueda</h2>
+                <div id="resultsContainer" class="vehicles-grid"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Sobre Nosotros</h2>
+                        <h3>Dedicados a Proporcionar la Mejor Experiencia</h3>
+                        <p>Auto Vendue se dedica a proporcionar la mejor experiencia de compra de automóviles. Somos tu fuente número uno para comprar vehículos usados de calidad.</p>
+                        <p>Además, ofrecemos una amplia gama de opciones de financiamiento para satisfacer tus necesidades. Nuestro equipo está comprometido en ayudarte a encontrar el vehículo perfecto que se ajuste a tu presupuesto y estilo de vida.</p>
+
+                        <div class="about-features">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <h4>Calidad Garantizada</h4>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <h4>Precios Justos</h4>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <h4>Servicio Rápido</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contáctanos</h2>
+                <p class="contact-subtitle">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>NOMBRE *</label>
+                            <input type="text" id="firstName" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>APELLIDO *</label>
+                            <input type="text" id="lastName" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>TELÉFONO *</label>
+                            <input type="tel" id="phone" placeholder="(123) 456-7890" required>
+                        </div>
+                        <div class="form-group">
+                            <label>EMAIL *</label>
+                            <input type="email" id="email" placeholder="tu@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>PREFERENCIA DE CONTACTO</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="prefPhone"> Teléfono
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="prefEmail"> Email
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="prefSMS"> SMS
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>MENSAJE *</label>
+                        <textarea id="message" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required>
+                            Acepto recibir información por email, llamada telefónica y/o mensaje SMS de parte de Auto Vendue. He leído y acepto la Política de Privacidad.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Auto Vendue</h4>
+                    <p>Tu fuente número uno para comprar vehículos usados de calidad.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#inventory">Vehículos Usados</a></li>
+                        <li><a href="#apply">Aplicar en Línea</a></li>
+                        <li><a href="#about">Sobre Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📞 <a href="tel:(865)947-3077">(865) 947-3077</a></p>
+                    <p>📧 <a href="mailto:jedsauto2011@gmail.com">jedsauto2011@gmail.com</a></p>
+                    <p>📍 7151 Clinton Hwy, Powell, TN 37849</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Auto Vendue. Todos los derechos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Button -->
+    <button class="floating-chat" id="floatingChat" title="Abrir chat">💬</button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <h3>Auto Vendue Chat</h3>
+            <button class="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">
+                <p>¡Hola! Bienvenido a Auto Vendue. ¿En qué podemos ayudarte?</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." onkeypress="handleChatKeypress(event)">
+            <button onclick="sendChatMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
